@@ -26,22 +26,22 @@ export default function RootNavigator() {
 
   return (
     <NavigationContainer>
-      <Stack.Navigator>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
         {isAuthenticated ? (
-          <Stack.Screen name="Main" component={MainTabs} options={{ headerShown: false }} />
+          <Stack.Screen name="Main" component={MainTabs} />
         ) : (
-          <Stack.Screen name="Auth" component={AuthStack} options={{ headerShown: false }} />
+          <Stack.Screen name="Auth" component={AuthStack} />
         )}
-        <Stack.Screen name="RestaurantDetail" component={RestaurantDetailScreen} options={{ title: "Restaurant" }} />
-        <Stack.Screen name="Checkout" component={CheckoutScreen} options={{ title: "Checkout" }} />
-        <Stack.Screen name="OrderDetail" component={OrderDetailScreen} options={{ title: "Order" }} />
-        <Stack.Screen name="Help" component={HelpScreen} options={{ title: "Help" }} />
-        <Stack.Screen name="GetApp" component={GetAppScreen} options={{ title: "Get App" }} />
-        <Stack.Screen name="Partner" component={PartnerScreen} options={{ title: "Partner" }} />
-        <Stack.Screen name="BecomePartner" component={BecomePartnerScreen} options={{ title: "Become Partner" }} />
-        <Stack.Screen name="BecomeDeliveryPartner" component={BecomeDeliveryPartnerScreen} options={{ title: "Become Delivery Partner" }} />
-        <Stack.Screen name="Delivery" component={DeliveryScreen} options={{ title: "Delivery" }} />
-        <Stack.Screen name="Admin" component={AdminScreen} options={{ title: "Admin" }} />
+        <Stack.Screen name="RestaurantDetail" component={RestaurantDetailScreen} />
+        <Stack.Screen name="Checkout" component={CheckoutScreen} />
+        <Stack.Screen name="OrderDetail" component={OrderDetailScreen} />
+        <Stack.Screen name="Help" component={HelpScreen} />
+        <Stack.Screen name="GetApp" component={GetAppScreen} />
+        <Stack.Screen name="Partner" component={PartnerScreen} />
+        <Stack.Screen name="BecomePartner" component={BecomePartnerScreen} />
+        <Stack.Screen name="BecomeDeliveryPartner" component={BecomeDeliveryPartnerScreen} />
+        <Stack.Screen name="Delivery" component={DeliveryScreen} />
+        <Stack.Screen name="Admin" component={AdminScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

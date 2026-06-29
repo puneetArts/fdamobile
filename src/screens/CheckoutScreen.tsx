@@ -4,6 +4,7 @@ import Screen from "../components/Screen";
 import PrimaryButton from "../components/PrimaryButton";
 import { useCartStore } from "../store/cartStore";
 import { createOnlineOrder, placeCodOrder } from "../services/orders";
+import { useNavigation } from "@react-navigation/native";
 import { v4 as uuidv4 } from "uuid";
 import { colors } from "../theme";
 
@@ -13,6 +14,7 @@ export default function CheckoutScreen() {
   const [state, setState] = useState("");
   const [pincode, setPincode] = useState("");
   const [loading, setLoading] = useState(false);
+  const navigation = useNavigation<any>();
 
   const restaurantId = useCartStore((s) => s.restaurantId);
   const items = useCartStore((s) => s.items);
@@ -35,6 +37,7 @@ export default function CheckoutScreen() {
       }
       clearCart();
       Alert.alert("Success", "Order placed successfully");
+      navigation.navigate("Orders");
     } catch (e: any) {
       Alert.alert("Error", e?.response?.data?.message || "Order failed");
     } finally {
@@ -45,10 +48,10 @@ export default function CheckoutScreen() {
   return (
     <Screen>
       <Text style={styles.title}>Delivery Address</Text>
-      <TextInput style={styles.input} placeholder="Street" value={street} onChangeText={setStreet} />
-      <TextInput style={styles.input} placeholder="City" value={city} onChangeText={setCity} />
-      <TextInput style={styles.input} placeholder="State" value={state} onChangeText={setState} />
-      <TextInput style={styles.input} placeholder="Pincode" value={pincode} onChangeText={setPincode} keyboardType="number-pad" />
+      <TextInput style={styles.input} placeholder="Street" placeholderTextColor="#9ca3af" value={street} onChangeText={setStreet} />
+      <TextInput style={styles.input} placeholder="City" placeholderTextColor="#9ca3af" value={city} onChangeText={setCity} />
+      <TextInput style={styles.input} placeholder="State" placeholderTextColor="#9ca3af" value={state} onChangeText={setState} />
+      <TextInput style={styles.input} placeholder="Pincode" placeholderTextColor="#9ca3af" value={pincode} onChangeText={setPincode} keyboardType="number-pad" />
 
       <View style={styles.actions}>
         <PrimaryButton label={loading ? "Placing..." : "Cash on Delivery"} onPress={() => handleOrder("cod")} disabled={loading || !restaurantId} />
@@ -66,6 +69,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 12,
     backgroundColor: "#ffffff",
+    color: "#111827",
   },
   actions: { gap: 10, marginTop: 12 },
 });

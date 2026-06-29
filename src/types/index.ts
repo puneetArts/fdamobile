@@ -2,7 +2,11 @@ export interface ApiRestaurant {
   id: string;
   name: string;
   description: string | null;
+  address?: string;
   city: string;
+  state?: string;
+  pincode?: string;
+  phone?: string | null;
   cuisines: string[];
   imageUrl: string | null;
   isVeg: boolean;

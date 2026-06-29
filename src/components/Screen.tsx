@@ -1,5 +1,5 @@
 import React, { ReactNode } from "react";
-import { SafeAreaView, ScrollView, StyleSheet } from "react-native";
+import { SafeAreaView, ScrollView, StyleSheet, ViewStyle } from "react-native";
 import { colors, spacing } from "../theme";
 
 export default function Screen({ children, backgroundColor }: { children: ReactNode; backgroundColor?: string }) {
@@ -12,5 +12,5 @@ export default function Screen({ children, backgroundColor }: { children: ReactN
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
-  container: { padding: spacing.screen, gap: 12 },
+  container: { padding: spacing.screen, gap: 12, flexGrow: 1 },
 });

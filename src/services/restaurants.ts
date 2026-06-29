@@ -3,6 +3,9 @@ import api from "./api";
 export const fetchRestaurants = (params?: { city?: string; cuisine?: string; search?: string }) =>
   api.get("/restaurants", { params });
 
+export const fetchRestaurantById = (restaurantId: string) =>
+  api.get(`/restaurants/${restaurantId}`);
+
 export const fetchMyRestaurant = () => api.get("/restaurants/my");
 
 export const createRestaurant = (data: {

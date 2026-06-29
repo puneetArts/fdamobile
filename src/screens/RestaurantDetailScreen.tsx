@@ -7,6 +7,7 @@ import { RouteProp, useRoute } from "@react-navigation/native";
 import { RootStackParamList } from "../navigation/types";
 import { useCartStore } from "../store/cartStore";
 import { colors } from "../theme";
+import { resolveImageUrl } from "../utils/resolveImageUrl";
 
 const safeUri = (value: unknown) => (typeof value === "string" && value.trim().length ? value : null);
 
@@ -40,32 +41,35 @@ export default function RestaurantDetailScreen() {
       ) : menu.length === 0 ? (
         <Text style={styles.empty}>No items available</Text>
       ) : (
-        menu.map((item) => (
-          <View style={styles.item} key={item.id}>
-            <Image
-              source={{ uri: safeUri(item.imageUrl) || "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=300&q=80" }}
-              style={styles.itemImage}
-            />
-            <View style={styles.itemBody}>
-              <Text style={styles.itemTitle}>{item.name}</Text>
-              <Text style={styles.itemSub}>₹{(item.price / 100).toFixed(0)}</Text>
-              <Pressable
-                style={styles.addButton}
-                onPress={() =>
-                  addItem(id, name, {
-                    id: item.id,
-                    name: item.name,
-                    price: item.price,
-                    imageUrl: item.imageUrl,
-                    isVeg: item.isVeg,
-                  })
-                }
-              >
-                <Text style={styles.addButtonText}>Add</Text>
-              </Pressable>
+        menu.map((item) => {
+          const imageUrl = resolveImageUrl(safeUri(item.imageUrl) || undefined);
+          return (
+            <View style={styles.item} key={item.id}>
+              <Image
+                source={{ uri: imageUrl || "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=300&q=80" }}
+                style={styles.itemImage}
+              />
+              <View style={styles.itemBody}>
+                <Text style={styles.itemTitle}>{item.name}</Text>
+                <Text style={styles.itemSub}>₹{(item.price / 100).toFixed(0)}</Text>
+                <Pressable
+                  style={styles.addButton}
+                  onPress={() =>
+                    addItem(id, name, {
+                      id: item.id,
+                      name: item.name,
+                      price: item.price,
+                      imageUrl: item.imageUrl,
+                      isVeg: item.isVeg,
+                    })
+                  }
+                >
+                  <Text style={styles.addButtonText}>Add</Text>
+                </Pressable>
+              </View>
             </View>
-          </View>
-        ))
+          );
+        })
       )}
     </Screen>
   );

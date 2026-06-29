@@ -9,6 +9,7 @@ import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../navigation/types";
 import { colors } from "../theme";
+import { resolveImageUrl } from "../utils/resolveImageUrl";
 
 const safeUri = (value: unknown) => (typeof value === "string" && value.trim().length ? value : null);
 
@@ -79,7 +80,7 @@ export default function HomeScreen() {
       <Text style={styles.sectionTitle}>Best Offers For You</Text>
       <View style={styles.offerGrid}>
         {offers.map((offer) => (
-          <View key={offer.id} style={[styles.offerCard, { backgroundColor: offer.color }]}>
+          <View key={offer.id} style={[styles.offerCard, { backgroundColor: offer.color }]}> 
             <View>
               <Text style={styles.offerTitle}>{offer.title}</Text>
               <Text style={styles.offerSub}>{offer.subtitle}</Text>
@@ -97,32 +98,35 @@ export default function HomeScreen() {
       ) : restaurants.length === 0 ? (
         <Text style={styles.empty}>No restaurants found</Text>
       ) : (
-        restaurants.map((item) => (
-          <Pressable
-            key={item.id}
-            style={styles.card}
-            onPress={() => navigation.navigate("RestaurantDetail", { id: item.id, name: item.name })}
-          >
-            {safeUri(item.imageUrl) ? (
-              <Image source={{ uri: safeUri(item.imageUrl) as string }} style={styles.cardImage} />
-            ) : (
-              <View style={styles.cardImageFallback}>
-                <Text style={styles.cardFallbackText}>{item.name.charAt(0)}</Text>
-              </View>
-            )}
-            <View style={styles.cardBody}>
-              <View style={styles.cardRow}>
-                <Text style={styles.cardTitle}>{item.name}</Text>
-                <View style={[styles.vegBadge, item.isVeg ? styles.veg : styles.nonVeg]}>
-                  <Text style={styles.vegText}>{item.isVeg ? "🟢 Veg" : "🔴 Non-Veg"}</Text>
+        restaurants.map((item) => {
+          const imageUrl = resolveImageUrl(safeUri(item.imageUrl) || undefined);
+          return (
+            <Pressable
+              key={item.id}
+              style={styles.card}
+              onPress={() => navigation.navigate("RestaurantDetail", { id: item.id, name: item.name })}
+            >
+              {imageUrl ? (
+                <Image source={{ uri: imageUrl }} style={styles.cardImage} />
+              ) : (
+                <View style={styles.cardImageFallback}>
+                  <Text style={styles.cardFallbackText}>{item.name.charAt(0)}</Text>
                 </View>
+              )}
+              <View style={styles.cardBody}>
+                <View style={styles.cardRow}>
+                  <Text style={styles.cardTitle}>{item.name}</Text>
+                  <View style={[styles.vegBadge, item.isVeg ? styles.veg : styles.nonVeg]}>
+                    <Text style={styles.vegText}>{item.isVeg ? "🟢 Veg" : "🔴 Non-Veg"}</Text>
+                  </View>
+                </View>
+                <Text style={styles.cardMeta}>{item.openingTime} – {item.closingTime}</Text>
+                <Text style={styles.cardSub}>{item.cuisines?.join(", ")}</Text>
+                <Text style={styles.cardCity}>{item.city}</Text>
               </View>
-              <Text style={styles.cardMeta}>{item.openingTime} – {item.closingTime}</Text>
-              <Text style={styles.cardSub}>{item.cuisines?.join(", ")}</Text>
-              <Text style={styles.cardCity}>{item.city}</Text>
-            </View>
-          </Pressable>
-        ))
+            </Pressable>
+          );
+        })
       )}
     </Screen>
   );

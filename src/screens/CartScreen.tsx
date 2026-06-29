@@ -2,6 +2,7 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import Screen from "../components/Screen";
 import PrimaryButton from "../components/PrimaryButton";
+import SecondaryButton from "../components/SecondaryButton";
 import { useCartStore } from "../store/cartStore";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -19,7 +20,11 @@ export default function CartScreen() {
     <Screen>
       <Text style={styles.title}>Your Cart</Text>
       {items.length === 0 ? (
-        <Text style={styles.empty}>Cart is empty</Text>
+        <View style={styles.emptyWrap}>
+          <Text style={styles.emptyTitle}>Your cart seems empty</Text>
+          <Text style={styles.emptySub}>Add your favorite food to get started.</Text>
+          <SecondaryButton label="Browse Restaurants" onPress={() => navigation.navigate("Home")} />
+        </View>
       ) : (
         items.map((item) => (
           <View style={styles.row} key={item.id}>
@@ -48,7 +53,6 @@ export default function CartScreen() {
 
 const styles = StyleSheet.create({
   title: { fontSize: 22, fontWeight: "700", color: colors.text },
-  empty: { color: colors.muted },
   row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", backgroundColor: "#ffffff", borderRadius: 12, padding: 12, marginTop: 10, borderWidth: 1, borderColor: colors.cardBorder },
   itemInfo: { flex: 1 },
   itemTitle: { fontWeight: "600", color: colors.text },
@@ -57,4 +61,7 @@ const styles = StyleSheet.create({
   qtyButton: { fontSize: 18, fontWeight: "700", color: colors.primary },
   footer: { marginTop: 16, gap: 10 },
   total: { fontSize: 16, fontWeight: "600" },
+  emptyWrap: { flex: 1, alignItems: "center", justifyContent: "center", gap: 10 },
+  emptyTitle: { fontSize: 18, fontWeight: "700", color: colors.text },
+  emptySub: { color: colors.muted, textAlign: "center" },
 });

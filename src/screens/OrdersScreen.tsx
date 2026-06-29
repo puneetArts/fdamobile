@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import Screen from "../components/Screen";
+import SecondaryButton from "../components/SecondaryButton";
 import { fetchOrderHistory } from "../services/orders";
 import { ApiOrder } from "../types";
 import { useNavigation } from "@react-navigation/native";
@@ -34,7 +35,11 @@ export default function OrdersScreen() {
       {loading ? (
         <ActivityIndicator />
       ) : orders.length === 0 ? (
-        <Text style={styles.empty}>No orders yet</Text>
+        <View style={styles.emptyWrap}>
+          <Text style={styles.emptyTitle}>No orders yet</Text>
+          <Text style={styles.emptySub}>Order something tasty and it will appear here.</Text>
+          <SecondaryButton label="Browse Restaurants" onPress={() => navigation.navigate("Home")} />
+        </View>
       ) : (
         orders.map((order) => (
           <Pressable key={order.id} style={styles.card} onPress={() => navigation.navigate("OrderDetail", { id: order.id })}>
@@ -53,5 +58,7 @@ const styles = StyleSheet.create({
   card: { backgroundColor: "#ffffff", borderRadius: 12, padding: 12, marginTop: 12, borderWidth: 1, borderColor: colors.cardBorder },
   cardTitle: { fontWeight: "600", color: colors.text },
   cardSub: { color: colors.muted, marginTop: 2 },
-  empty: { color: colors.muted, marginTop: 8 },
+  emptyWrap: { flex: 1, alignItems: "center", justifyContent: "center", gap: 10 },
+  emptyTitle: { fontSize: 18, fontWeight: "700", color: colors.text },
+  emptySub: { color: colors.muted, textAlign: "center" },
 });
